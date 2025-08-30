@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Quick Downloader by Mustehsan Nawaz</title>
+<style>
+body {display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#e2e8f0}
+.container {background:#1e293b;padding:20px 30px;border-radius:12px;text-align:center;width:360px;box-shadow:0 4px 12px rgba(0,0,0,0.4)}
+h1 {font-size:18px;margin-bottom:20px}
+input {width:100%;padding:10px;border-radius:8px;border:none;margin-bottom:15px;font-size:14px}
+button {padding:10px 18px;background:#3b82f6;color:white;border:none;border-radius:8px;cursor:pointer;font-size:14px}
+button:disabled {background:#64748b;cursor:not-allowed}
+#status {margin-top:12px;font-size:13px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>YouTube Quick Downloader<br>by Mustehsan Nawaz</h1>
+<input type="text" id="ytlink" placeholder="Paste YouTube link here">
+<button id="downloadBtn">Download</button>
+<div id="status">Waiting for link...</div>
+</div>
+
+<script>
+const btn = document.getElementById('downloadBtn');
+const linkInput = document.getElementById('ytlink');
+const status = document.getElementById('status');
+
+btn.addEventListener('click', () => {
+  const url = linkInput.value.trim();
+  if(!url || (!url.includes("youtube.com") && !url.includes("youtu.be"))) {
+    status.textContent = "Please enter a valid YouTube link!";
+    return;
+  }
+  status.textContent = "Redirecting...";
+
+  let newUrl = url;
+  if(url.includes("youtube.com")) {
+    newUrl = url.replace("youtube.com", "ssyoutube.com");
+  } else if(url.includes("youtu.be")) {
+    const id = url.split("/").pop();
+    newUrl = "https://ssyoutube.com/watch?v=" + id;
+  }
+
+  window.open(newUrl, "_blank");
+  status.textContent = "Opened download page!";
+});
+</script>
+</body>
+</html>
